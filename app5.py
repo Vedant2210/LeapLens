@@ -11,20 +11,22 @@ from datetime import datetime
 import time
 
 # Load environment variables
-load_dotenv()
+
 download("vader_lexicon")
 
 # Initialize sentiment analyzer
 analyzer = SentimentIntensityAnalyzer()
 
 # Initialize Reddit client
+# Use Streamlit secrets for environment variables
 reddit = praw.Reddit(
-    client_id=os.getenv("REDDIT_CLIENT_ID"),
-    client_secret=os.getenv("REDDIT_CLIENT_SECRET"),
-    username=os.getenv("REDDIT_USERNAME"),
-    password=os.getenv("REDDIT_PASSWORD"),
-    user_agent=os.getenv("REDDIT_USER_AGENT")
+    client_id=st.secrets["REDDIT_CLIENT_ID"],
+    client_secret=st.secrets["REDDIT_CLIENT_SECRET"],
+    username=st.secrets["REDDIT_USERNAME"],
+    password=st.secrets["REDDIT_PASSWORD"],
+    user_agent=st.secrets["REDDIT_USER_AGENT"]
 )
+
 
 # Streamlit UI
 st.set_page_config(page_title="LeapPulse", layout="wide")
@@ -137,3 +139,4 @@ if comparison_data:
         st.error(t)
 else:
     st.warning("No data found for the entered brand(s). Try different names.")
+
