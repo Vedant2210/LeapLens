@@ -1,0 +1,7 @@
+streamlit
+tweepy
+nltk
+python-dotenv
+wordcloud
+matplotlib
+pandas
